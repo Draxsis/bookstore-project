@@ -1,15 +1,11 @@
-import { Container, Typography } from '@mui/material';
+import { LuArrowUpRight } from "react-icons/lu";
+import { isDemo } from "../catalog";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer style={{ marginTop: '2rem', marginBottom: '2rem' }}>
-      <Container maxWidth="md">
-        <Typography variant="body2" color="textSecondary" align="center">
-          Made by <a href="http://www.github.com/Draxsis" target="_blank" rel="noopener noreferrer" style={{color:"black"}}>Draxsis</a> with love ❤️.
-        </Typography>
-      </Container>
+    <footer className="site-footer container">
+      <p>Folio <span aria-hidden="true">·</span> {isDemo ? "Demo changes are saved in this browser." : "Personal library"}</p>
+      <a href="https://github.com/Draxsis/bookstore-project">View source <LuArrowUpRight aria-hidden="true" /></a>
     </footer>
   );
-};
-
-export default Footer;
+}

@@ -1,24 +1,39 @@
-import { Route, Routes } from "react-router-dom";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import CreateBook from "./pages/CreateBook";
+import BookForm from "./pages/BookForm";
 import ShowBook from "./pages/ShowBook";
-import EditBook from "./pages/EditBook";
 import DeleteBook from "./pages/DeleteBook";
-import { ThemeProvider } from "@mui/material/styles";
-import theme from "./theme/theme";
 
-const App = () => {
+export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <ThemeProvider theme={theme}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/books/create" element={<CreateBook />} />
-        <Route path="/books/details/:id" element={<ShowBook />} />
-        <Route path="/books/edit/:id" element={<EditBook />} />
-        <Route path="/books/delete/:id" element={<DeleteBook />} />
-      </Routes>
-    </ThemeProvider>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Navbar />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/books/create" element={<BookForm key="create" />} />
+          <Route path="/books/details/:id" element={<ShowBook />} />
+          <Route path="/books/edit/:id" element={<BookForm key="edit" />} />
+          <Route path="/books/delete/:id" element={<DeleteBook />} />
+          <Route path="*" element={
+            <section className="container narrow">
+              <h1>Page not found</h1>
+              <Link className="button primary" to="/">Back to library</Link>
+            </section>
+          } />
+        </Routes>
+      </main>
+      <Footer />
+    </>
   );
-};
-
-export default App;
+}

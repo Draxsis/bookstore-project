@@ -1,245 +1,48 @@
-<div align="center">
+# Folio
 
-# 📚 BookStore Management System
+Folio is a responsive personal library for browsing and managing a book collection. Search by title, author, or publication year, filter by genre, sort the results, and switch between cover and list views. Every book has a detail page with edit and delete actions.
 
-**A modern, scalable, full-stack platform for managing and exploring book collections.**
+![Folio desktop catalog with the cover grid](docs/folio-desktop.png)
 
-<p align="center">
-  <img src="https://img.shields.io/github/last-commit/Draxsis/bookstore-project?style=flat-square&color=FF5722" alt="Last Commit" />
-  <img src="https://img.shields.io/github/commit-activity/m/Draxsis/bookstore-project?style=flat-square&color=00C853" alt="Commit Activity" />
-  <img src="https://img.shields.io/github/languages/top/Draxsis/bookstore-project?style=flat-square&color=2962FF" alt="Top Language" />
-  <img src="https://img.shields.io/github/repo-size/Draxsis/bookstore-project?style=flat-square&color=FFD600" alt="Repo Size" />
-</p>
+[Mobile screenshot](docs/folio-mobile.png)
 
-<p align="center">
-  <a href="#-live-demo">🌐 Live Demo</a> •
-  <a href="#-features">✨ Features</a> •
-  <a href="#-tech-stack">🧰 Tech Stack</a> •
-  <a href="#-installation">⚙️ Installation</a> •
-  <a href="#-api-overview">🔌 API</a> •
-  <a href="#-contributing">🤝 Contributing</a>
-</p>
+## Try the showcase
 
-</div>
+Use Node.js 24 LTS. In the repository root, run:
 
----
-
-## 📖 Overview
-
-**BookStore Management System** is a production-ready web application designed to help individuals, startups, and small libraries efficiently manage book inventories.
-
-It focuses on:
-- Clean architecture
-- Fast UI interactions
-- Maintainable backend structure
-
-This repository is intentionally structured to serve as a **reusable template** for future full-stack projects.
-
----
-
-## 📂 Project Structure
-
-The project is organized using a clean MVC (Model-View-Controller) architecture for the backend and a component-based structure for the frontend.
-
-```text
-bookstore-project/
-├── backend/
-│   ├── config/             # Database configuration (db.js)
-│   ├── models/             # Mongoose schemas (bookModel.js)
-│   ├── routes/             # Express route definitions
-│   ├── index.js            # Entry point for Backend
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── components/     # Reusable UI components (BackButton, Spinner)
-│   │   ├── pages/          # Page views (Home, CreateBook, ShowBook)
-│   │   ├── App.jsx         # Main application component
-│   │   └── main.jsx        # DOM rendering
-│   ├── tailwind.config.js  # Styling configuration
-│   └── vite.config.js      # Build tool configuration
-└── README.md
-```
-
-## 🚀 Deployment
-
-Get this project running on your own infrastructure with one click.
-
-| Service | Deploy Link | Notes |
-|:-------:|:-----------:|:-----:|
-| **Vercel** | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Draxsis/bookstore-project) | Best for Frontend hosting |
-| **Railway** | [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template?template=https://github.com/Draxsis/bookstore-project) | Excellent for Full Stack (Node + Mongo) |
-
-> **Note:** You will need to configure your `mongoDBURL` environment variable.
----
-
-## ✨ Features
-
-| Feature | Description |
-|------|------------|
-| 🔍 Smart Search | Real-time filtering across book attributes |
-| 🛠️ Full CRUD | Create, read, update, and delete books |
-| 🗂️ Dual Views | Switch between **Table View** and **Card View** |
-| 📱 Responsive UI | Optimized for all screen sizes |
-| ⚡ Fast API | Express.js + MongoDB with efficient queries |
-| 🔐 Scalable Structure | Ready for auth, roles, and permissions |
-
----
-
-## 🖼️ Screenshots & Preview
-
-| View | Preview |
-|-----|--------|
-| Dashboard | ![Dashboard](docs/screenshots/dashboard.png) |
-| Table View | ![Table](docs/screenshots/table-view.png) |
-| Card View | ![Cards](docs/screenshots/card-view.png) |
-
----
-
-## 🧰 Tech Stack
-
-| Layer | Technology |
-|------|-----------|
-| 🎨 Frontend | React.js (Vite) |
-| 🚀 Backend | Node.js, Express.js |
-| 🗄️ Database | MongoDB, Mongoose |
-| 💅 Styling | Tailwind CSS, Material UI |
-| 🧪 Tooling | ESLint, Prettier |
-
----
-
-## ⚙️ Installation
-
-### 📥 Clone the Repository
-
-```bash
-git clone https://github.com/Draxsis/bookstore-project.git
-cd bookstore-project
-```
-
----
-
-### 🔧 Backend Setup
-
-Create a `.env` file in the root of the backend directory:
-
-| Variable | Description | Required | Default |
-|----------|-------------|:--------:|---------|
-| `PORT` | The port the backend server listens on | ❌ | `5555` |
-| `mongoDBURL` | Your MongoDB Connection String | ✅ | - |
-Create a `.env` file:
-
-```bash
-cd backend
-npm install
-```
-
-```env
-PORT=5555
-mongoDBURL=your_mongodb_connection_string
-```
-
-```bash
-npm run dev
-```
-
----
-
-### 🎨 Frontend Setup
-
-```bash
+```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-App URL:
+Open the URL Vite prints. The demo starts with eight sample books and saves additions, edits, and deletions in the current browser. Clearing the site's browser storage restores the sample collection.
 
-```
-http://localhost:5173
-```
+Build the browser-local demo with `npm run build` inside `frontend`. Publish `frontend/dist` on a static host and configure it to serve `index.html` for frontend routes so shared book links and refreshes work. Run `npm run preview` to check the build locally.
 
----
+## Use MongoDB storage
 
-## 🔌 API Overview
+1. Copy [backend/.env.example](backend/.env.example) to `backend/.env` and set `MONGODB_URI` to your own MongoDB connection string.
+2. Run `npm ci` and `npm run dev` in `backend`. The API listens on loopback port 5000 by default.
+3. Copy [frontend/.env.example](frontend/.env.example) to `frontend/.env.local` and restart Vite. Its local development proxy forwards `/api` to port 5000.
 
-Full API documentation is available via Postman.
+The MongoDB catalog starts empty when connected to a new database. For a hosted frontend using a private API, set `VITE_API_BASE_URL` to its base URL at build time and set the API's `CLIENT_ORIGIN` to the frontend origin. The API has no built-in authentication. Use the browser-local demo for a public showcase.
 
-[![Run in Postman](https://run.pstmn.io/button.svg)](https://www.postman.com/) 
+## Book API
 
-| Method | Endpoint | Description | Payload Example |
-|:------:|----------|-------------|-----------------|
-| `GET` | `/books` | Fetch all books | - |
-| `GET` | `/books/:id` | Fetch book by ID | - |
-| `POST` | `/books` | Create new book | `{ "title": "Dune", "author": "Frank Herbert", "publishYear": 1965 }` |
-| `PUT` | `/books/:id` | Update book | `{ "title": "Dune Messiah" }` |
-| `DELETE` | `/books/:id` | Delete book | - |
----
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Check whether the API is responding |
+| GET | `/books` | List books |
+| POST | `/books` | Add a book |
+| GET | `/books/:id` | Get a book |
+| PUT | `/books/:id` | Update supplied book fields |
+| DELETE | `/books/:id` | Delete a book |
 
-## 🗺️ Roadmap
+New books require `title`, `author`, and an integer `publishYear` from 1 to 9999. The `genre` and `description` fields are optional.
 
-- [ ] Authentication & Authorization (JWT)
-- [ ] Role-based access control
-- [ ] Pagination & sorting
-- [ ] Cloud deployment (Docker)
-- [ ] Admin dashboard
-- [ ] Test coverage (Jest)
+## Stack and credits
 
----
+React, React Router, Vite, CSS, Express, Mongoose, and MongoDB. Original project by [Mostafa Koolabadi](https://github.com/Draxsis) and [Mohammad Rahimi](https://github.com/Mohammad-M-rahimi). The cover treatments are original CSS designs and the hero photography was generated for this project.
 
-## 💡 Tips & Best Practices
-
-| Tip | Why it Matters |
-|----|---------------|
-| 🧱 Keep features modular | Makes the project easier to extend and refactor |
-| 🎯 Start with CRUD first | Ensures a solid data and UI foundation |
-| 🧪 Add tests early | Prevents regressions as the app grows |
-| 📦 Reuse this structure | Ideal for dashboards and admin panels |
-| 📝 Document as you go | README + API docs save future time |
-
----
-
-## 👥 Contributors
-
-<table align="center">
-<tr>
-<td align="center">
-<a href="https://github.com/Draxsis">
-<img src="https://github.com/Draxsis.png" width="90" />
-<br />
-<sub><b>Mostafa Koolabadi</b></sub>
-</a>
-</td>
-<td align="center">
-<a href="https://github.com/Mohammad-M-rahimi">
-<img src="https://github.com/Mohammad-M-rahimi.png" width="90" />
-<br />
-<sub><b>Mohammad Rahimi</b></sub>
-</a>
-</td>
-</tr>
-</table>
-
----
-
-## 🛡️ License
-
-Licensed under the **MIT License**.
-
-See [`LICENSE`](LICENSE.md) for details.
-
----
-
-<div align="center">
-
-### ⭐ Rate This Project
-
-If this repository helped you learn, build faster, or ship better:
-
-⭐⭐⭐⭐⭐ **Give it a star on GitHub** — it genuinely helps the project grow.
-
----
-
-**Built with clean architecture, scalability, and reusability in mind.**
-
-</div>
-
+[MIT License](LICENSE)

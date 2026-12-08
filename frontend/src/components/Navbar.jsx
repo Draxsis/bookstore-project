@@ -1,60 +1,19 @@
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import { MdOutlineAddBox } from 'react-icons/md';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from "react-router-dom";
+import { LuBookOpen, LuPlus } from "react-icons/lu";
 
-const Navbar = ({ setShowType }) => {
-
-  const handleShowType = (type) => {
-    setShowType(type);
-  };
-
+export default function Navbar() {
   return (
-    <AppBar position="static">
-      <Toolbar style={{ justifyContent: 'space-between' }}>
-        <Link to="/" onClick={() => handleShowType('table')}>
-          <Typography variant="h6" component="div">
-            Book Store System
-          </Typography>
+    <header className="site-header">
+      <div className="container header-content">
+        <Link className="brand" to="/" aria-label="Folio home">
+          <span className="brand-icon"><LuBookOpen aria-hidden="true" /></span>
+          folio<span className="brand-dot">.</span>
         </Link>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={() => handleShowType('table')}
-            sx={{
-              marginRight: '10px', // Adjusted left margin
-              transition: ' ease-out border-width 0.3s, border-color 0.3s',
-              '&:hover, &:active': {
-                borderRight: '6px solid gray',
-              },
-            }}
-          >
-            Table
-          </Button>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={() => handleShowType('card')}
-            sx={{
-              marginRight: '150px', // Adjusted left margin
-              transition: 'ease-out border-width 0.3s, border-color 0.3s',
-              '&:hover, &:active': {
-                borderLeft: '6px solid gray',
-              },
-            }}
-          >
-            Card
-          </Button>
-        </div>
-        <Link to="/books/create" >
-          <MdOutlineAddBox className="text-white-800 text-4xl" />
-        </Link>
-      </Toolbar>
-    </AppBar>
+        <nav aria-label="Main navigation">
+          <NavLink className="nav-library" to="/" end>My library</NavLink>
+          <Link className="button primary" to="/books/create"><LuPlus aria-hidden="true" /> Add book</Link>
+        </nav>
+      </div>
+    </header>
   );
-};
-
-export default Navbar;
+}

@@ -1,44 +1,16 @@
-// imports and requires
-import express from "express";
+import "dotenv/config";
 import mongoose from "mongoose";
-import booksRoute from "./routes/booksRoute.js";
-import cors from "cors";
+import app from "./app.js";
 
-// creating an express app
-const app = express();
-const URL ="mongodb+srv://root:root@cluster0.r7dnu6h.mongodb.net/bookStore-project?retryWrites=true&w=majority";
+const uri = process.env.MONGODB_URI || process.env.mongoDBURL;
+const port = process.env.PORT || 5000;
+const host = process.env.HOST || "127.0.0.1";
 
-app.use(
-  cors()
-  //   origin: "https://localhost:5000",
-  //   methods: ["GET", "POST", "PUT", "DELETE"],
-  //   allowedHeaders: ["Content-Type"],
-  //
-);
-
-// adding middleware for parsing Json
-app.use(express.json());
-
-// router handler for routes
-app.use("/books", booksRoute);
-
-// setting GET request on root ("/")
-app.get("/", (req, res) => {
-  console.log(req);
-  return res.status(200);
-});
-
-// setting up the mongoDB cluster (connect to DB)
-mongoose
-  .connect(URL)
-  .then(() => {
-    console.log("successfully connected to database");
-  })
-  .catch((err) => {
-    console.log(err);
-  });
-
-// listening to the events
-app.listen(5000, () => {
-  console.log(`listening on port ${5000}`);
-});
+try {
+  if (!uri) throw new Error("Missing database configuration");
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+  app.listen(port, host, () => console.log(`Folio API listening at http://${host}:${port}`));
+} catch {
+  console.error("Could not start Folio. Check MONGODB_URI and database connectivity.");
+  process.exitCode = 1;
+}

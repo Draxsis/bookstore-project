@@ -1,74 +1,49 @@
-import React, { useState } from 'react';
-import BackButton from '../components/BackButton';
-import Spinner from '../components/Spinner';
-import axios from 'axios';
-import { useNavigate, useParams } from 'react-router-dom';
-import { useSnackbar } from 'notistack';
-import { Box, Button, Typography, Container, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
-import { MdDelete } from 'react-icons/md';
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useSnackbar } from "notistack";
+import { LuTrash2 } from "react-icons/lu";
+import BackButton from "../components/BackButton";
+import CatalogFeedback from "../components/CatalogFeedback";
+import { catalog, errorMessage } from "../catalog";
+import useCatalog from "../useCatalog";
 
-const DeleteBook = () => {
-  const [loading, setLoading] = useState(false);
-  const [openDialog, setOpenDialog] = useState(false);
-  const navigate = useNavigate();
+export default function DeleteBook() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState("");
+  const state = useCatalog(id);
+  const details = `/books/details/${id}`;
 
-  const handleDeleteBook = () => {
-    setLoading(true);
-    axios
-      .delete(`http://localhost:5000/books/${id}`)
-      .then(() => {
-        setLoading(false);
-        enqueueSnackbar('Book Deleted successfully', { variant: 'success' });
-        navigate('/');
-      })
-      .catch((error) => {
-        setLoading(false);
-        enqueueSnackbar('Error', { variant: 'error' });
-        console.log(error);
-      });
-  };
+  async function remove() {
+    setDeleting(true);
+    setError("");
+
+    try {
+      await catalog.remove(id);
+      enqueueSnackbar("Book removed from your library.", { variant: "success" });
+      navigate("/", { replace: true });
+    } catch (requestError) {
+      setError(errorMessage(requestError));
+      setDeleting(false);
+    }
+  }
 
   return (
-    <div style={{backgroundColor: '#f5f5f5'}}>
-      <Container maxWidth="sm" style={{display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100vh', width: '100%', justifyContent: 'center', backgroundColor: '#f5f5f5', borderRadius: '16px', padding: '20px' }}>
-        <BackButton />
-        <Typography variant="h4" style={{ marginBottom: '20px', marginTop: '30px' }}>
-          Delete Book
-        </Typography>
-        {loading && <Spinner />}
-        <Box style={{ width: '100%', textAlign: 'center', marginBottom: '20px', backgroundColor: '#f5f5f5', borderRadius: '16px', padding: '20px', maxWidth: '100%' }}>
-          <Typography variant="h6" style={{ marginBottom: '20px' }}>
-            Are you sure you want to delete this book?
-          </Typography>
-          <Button
-            variant="contained"
-            color="secondary"
-            onClick={() => setOpenDialog(true)}
-            style={{ borderRadius: '8px', padding: '10px 20px' }}
-          >
-            <MdDelete style={{ marginRight: '5px' }} />
-            Delete Book
-          </Button>
-        </Box>
-        <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
-          <DialogTitle>Delete Book</DialogTitle>
-          <DialogContent>
-            <DialogContentText>
-              Are you sure you want to delete this book?
-            </DialogContentText>
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
-            <Button onClick={handleDeleteBook} color="secondary">
-              Delete
-            </Button>
-          </DialogActions>
-        </Dialog>
-      </Container>
-    </div>
+    <section className="container narrow">
+      <BackButton destination={details}>Back to book</BackButton>
+      <h1>Delete book</h1>
+      {state.data ? (
+        <div className="panel delete-panel">
+          <p>Remove <strong>{state.data.title}</strong> from your library? This action is permanent.</p>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <div className="actions">
+            <Link className="button secondary" to={details}>Cancel</Link>
+            <button className="button danger" disabled={deleting} onClick={remove}><LuTrash2 aria-hidden="true" />{deleting ? "Deleting…" : "Delete book"}</button>
+          </div>
+        </div>
+      ) : <CatalogFeedback {...state} />}
+    </section>
   );
-};
-
-export default DeleteBook;
+}

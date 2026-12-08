@@ -1,16 +1,6 @@
-import { Link } from 'react-router-dom';
-import { BsArrowLeft } from 'react-icons/bs';
-import './BackButton.css';
+import { Link } from "react-router-dom";
+import { LuArrowLeft } from "react-icons/lu";
 
-// eslint-disable-next-line react/prop-types
-const BackButton = ({ destination = '/' }) => {
-  return (
-    <div className='back-button-container'>
-      <Link to={destination} className='back-button'>
-        <BsArrowLeft className='back-icon' />
-      </Link>
-    </div>
-  );
-};
-
-export default BackButton;
+export default function BackButton({ destination = "/", children = "Back to library" }) {
+  return <Link className="back-link" to={destination}><LuArrowLeft aria-hidden="true" />{children}</Link>;
+}
